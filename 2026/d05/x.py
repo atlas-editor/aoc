@@ -54,6 +54,19 @@ def p2():
 
     return sum(seen)
 
+def p2_2():
+    # another much simpler solution
+    s = {0}
+    p = set()
+    while True:
+        new = s - p
+        if not new:
+            break
+        for i in new:
+            s |= bp(i)
+            p.add(i)
+
+    return sum(s)
 
 if __name__ == "__main__":
     print(p1())
